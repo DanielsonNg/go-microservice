@@ -20,6 +20,14 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## OpenStreetMap tiles
+
+The map uses OpenStreetMap raster tiles and does not require an API key. Keep the
+visible OpenStreetMap attribution on the map and follow the
+[tile usage policy](https://operations.osmfoundation.org/policies/tiles/). The
+community tile service is intended for normal interactive use, not bulk downloads
+or high-volume production traffic.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

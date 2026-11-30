@@ -12,6 +12,7 @@ import * as Geohash from 'ngeohash';
 import { RoutingControl } from "./RoutingControl";
 import { DriverCard } from "./DriverCard";
 import { TripEvents } from "../contracts";
+import { OSM_TILE_URL } from "../constants";
 
 const START_LOCATION: Coordinate = {
   latitude: 37.7749,
@@ -136,8 +137,8 @@ export const DriverMap = ({ packageSlug }: { packageSlug: CarPackageSlug }) => {
           ref={mapRef}
         >
           <TileLayer
-            url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-            attribution="&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors &copy; <a href='https://carto.com/'>CARTO</a>"
+            url={OSM_TILE_URL}
+            attribution="&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors"
           />
 
           <Marker
