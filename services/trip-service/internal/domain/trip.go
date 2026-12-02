@@ -4,6 +4,8 @@ import (
 	"context"
 	"ride-sharing/shared/types"
 
+	tripTypes "ride-sharing/services/trip-service/pkg/types"
+
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
@@ -20,5 +22,5 @@ type TripRepository interface {
 
 type TripService interface {
 	CreateTrip(ctx context.Context, trip *RideFareModel) (*TripModel, error)
-	GetRoute(ctx context.Context, pickup, destination *types.Coordinate) (*types.OSRMApiRes, error)
+	GetRoute(ctx context.Context, pickup, destination *types.Coordinate) (*tripTypes.OSRMApiRes, error)
 }
