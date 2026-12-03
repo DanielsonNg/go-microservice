@@ -14,7 +14,6 @@ func handleTripStart(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Failed to parse JSON data.", http.StatusBadRequest)
 		return
 	}
-	defer r.Body.Close()
 
 	if reqBody.UserID == "" {
 		http.Error(w, "User ID is Required", http.StatusBadRequest)
@@ -52,12 +51,9 @@ func handleTripPreview(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	defer r.Body.Close()
-
 	//validation
 	if reqBody.UserID == "" {
 		http.Error(w, "User ID is required", http.StatusBadRequest)
-
 		return
 	}
 

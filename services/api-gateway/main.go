@@ -51,7 +51,7 @@ func main() {
 		defer cancel()
 
 		if err := server.Shutdown(ctx); err != nil {
-			log.Print("Could not stop server gracefully: %v", err)
+			log.Printf("Could not stop server gracefully: %v", err)
 			server.Close()
 		}
 	}
