@@ -41,7 +41,6 @@ message RideFare {
     double totalPriceInCents = 4;
 }
 
-
 // Part of the exercise starter code
 message CreateTripRequest {
   string rideFareID = 1;
