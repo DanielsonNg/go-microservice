@@ -8,6 +8,43 @@ import (
 	"ride-sharing/shared/contracts"
 )
 
+func handleTripStart(w http.ResponseWriter, r *http.Request) {
+	var reqBody startTripRequest
+	if err := json.NewDecoder(r.Body).Decode(&reqBody); err != nil {
+		http.Error(w, "Failed to parse JSON data.", http.StatusBadRequest)
+		return
+	}
+	defer r.Body.Close()
+
+	if reqBody.UserID == "" {
+		http.Error(w, "User ID is Required", http.StatusBadRequest)
+		return
+	}
+	if reqBody.RideFareID == "" {
+		http.Error(w, "Ride Fare ID is Required", http.StatusBadRequest)
+		return
+	}
+
+	tripService, err := grpc_clients.NewTripServiceClient()
+
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	defer tripService.Close()
+
+	tripStart, err := tripService.Client.StartTrip(r.Context(), reqBody.toProto())
+	if err != nil {
+		log.Printf("Failed to Start Trip: %v", err)
+		http.Error(w, "Failed to Start Trip", http.StatusInternalServerError)
+		return
+	}
+
+	res := contracts.APIResponse{Data: tripStart}
+
+	writeJSON(w, http.StatusCreated, res)
+}
+
 func handleTripPreview(w http.ResponseWriter, r *http.Request) {
 	var reqBody previewTripRequest
 	if err := json.NewDecoder(r.Body).Decode(&reqBody); err != nil {

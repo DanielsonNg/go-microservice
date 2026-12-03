@@ -25,7 +25,6 @@ func (p *previewTripRequest) toProto() *pb.PreviewTripRequest {
 	}
 }
 
-// Part of the exercise starter code
 type startTripRequest struct {
 	RideFareID string `json:"rideFareID"`
 	UserID     string `json:"userID"`
